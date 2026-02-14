@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy 26th Birthday Dada 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 720px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.age {
+    font-size: 3.5rem;
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 25px gold; }
+}
+
+/* Photo */
+.photo {
+    width: 240px;
+    height: 240px;
+    margin: 25px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(255,255,255,0.6);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.footer {
+    margin-top: 25px;
+    text-align: right;
+    font-style: italic;
+}
+
+.music-btn {
+    margin-top: 20px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background: gold;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for (let i = 0; i < 60; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    c.style.backgroundColor = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+}
+</script>
+
+<div class="card">
+
+    <div class="age">26th yahoooo!!🎂</div>
+
+    <h1 contenteditable="true">Happy Birthday Dada 🎉🍾🥂</h1>
+    <h2 contenteditable="true">So proud of you today and always!</h2>
+
+    <!-- PHOTO -->
+    <div class="photo">
+        <img src="brother.jpeg" alt="Dada">
+    </div>
+
+    <div class="message" contenteditable="true">
+        <p>
+            Happy 26th birthday Dada 🎉🍾🥂. Stay blessed always.
+            Watching you grow into the man you are today fills my heart with pride 🫂
+        </p>
+        <p>
+            Your kindness, courage, and determination inspire everyone around you ❤️
+        </p>
+        <p>
+            May this year bring you success, happiness, and everything you deserve ✨
+        </p>
+    </div>
+
+    <div class="footer" contenteditable="true">
+        — With all my love ❤️  
+        Pakhii
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">▶ Play Music</button>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+function toggleMusic() {
+    music.paused ? music.play() : music.pause();
+}
+</script>
+
+</body>
+</html>
